@@ -49,8 +49,7 @@ const { title, work, responsibilitiesTitle = "Responsibilities" } = Astro.props;
 
                   {responsibilities && (
                     <>
-                    <br />
-                    <h4>{responsibilitiesTitle}:</h4>
+                      <h4 class="responsibilities-title">{responsibilitiesTitle}:</h4>
                       {responsibilities.map((responsibility) => <p>- {responsibility}</p>)}
                     </>
                   )}
@@ -68,12 +67,19 @@ const { title, work, responsibilitiesTitle = "Responsibilities" } = Astro.props;
   ul {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 28px;
+  }
+
+  /* Line between entries so it's clear where each one starts. */
+  li + li {
+    border-top: 1px solid var(--color-border);
+    padding-top: 28px;
   }
 
   article h3 {
     font-weight: 500;
     color: var(--color-heading);
+    margin-bottom: 4px;
   }
 
   article a {
@@ -100,13 +106,16 @@ const { title, work, responsibilitiesTitle = "Responsibilities" } = Astro.props;
     white-space: pre-line;
   }
 
+  .responsibilities-title {
+    margin-top: 10px;
+  }
+
   time {
     color: var(--color-muted);
     font-size: 0.85rem;
     min-width: 102px;
     cursor: default;
   }
-
 
   @media (width <= 700px) {
     time {
