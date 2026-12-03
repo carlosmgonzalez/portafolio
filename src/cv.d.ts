@@ -6,12 +6,9 @@ export interface CV {
   awards: Array<Awards>;
   certificates: Array<Certificates>;
   publications: Array<Publications>;
-  skills: Array<Skills>;
   languages: Array<Languages>;
   interests: Array<Interests>;
   references: Array<References>;
-  projects: Array<Projects>;
-  youtube: Array<Youtube>;
 }
 
 interface Basics {
@@ -62,11 +59,6 @@ interface Volunteer {
   highlights: Highlight;
 }
 
-interface Skills {
-  name: string;
-  level: string;
-  keywords: Array<string>;
-}
 
 interface Awards {
   title: string;
@@ -124,21 +116,7 @@ type Language =
   | "Bengali"
   | string;
 
-interface Projects {
-  name: string;
-  isActive: boolean;
-  description: string;
-  highlights: Highlight;
-  url: string;
-  github?: string;
-}
 
-interface Youtube {
-  title: string;
-  href: string;
-  src: string;
-  summary: string;
-}
 
 interface Interests {
   name: string;

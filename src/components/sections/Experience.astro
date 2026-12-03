@@ -3,6 +3,7 @@ import Section from "../Section.astro";
 
 interface Props {
   title: string;
+  responsibilitiesTitle?: string;
   work: {
     name: string;
     startDate: string;
@@ -15,7 +16,7 @@ interface Props {
   }[];
 }
 
-const { title, work } = Astro.props;
+const { title, work, responsibilitiesTitle = "Responsibilities" } = Astro.props;
 ---
 
 <Section title={title}>
@@ -49,7 +50,7 @@ const { title, work } = Astro.props;
                   {responsibilities && (
                     <>
                     <br />
-                    <h4>Responsibilities:</h4>
+                    <h4>{responsibilitiesTitle}:</h4>
                       {responsibilities.map((responsibility) => <p>- {responsibility}</p>)}
                     </>
                   )}

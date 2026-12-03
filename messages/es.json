@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Carlos Mario Gonzalez Sarmiento",
-    "label": "Desarrollador de software",
+    "label": "Líder técnico · Desarrollador de software",
     "image": "/me.webp",
     "email": "carlosmgonzalez1998@gmail.com",
     "phone": "+541140634529",
     "url": "https://carlosmgonzalez.netlify.app/",
-    "summary": "Soy desarrollador de software enfocado en la creación de aplicaciones web de punta a punta, con una comprensión sólida de cada capa del sistema: desde la experiencia de usuario hasta la lógica de backend y la arquitectura que lo sostiene. Trabajo de forma eficiente, optimizando tiempos sin comprometer la calidad, y me adapto rápidamente a nuevos entornos y tecnologías.\n\nActualmente me especializo en desarrollo web con Next.js en el frontend y NestJS en el backend, construyendo aplicaciones robustas, escalables y bien estructuradas. También tengo experiencia desarrollando con SvelteKit y creando aplicaciones mobile con React Native (Expo) cuando el proyecto lo requiere.\n\nCuento con bases técnicas sólidas y me mantengo en aprendizaje constante, incorporando nuevas herramientas y enfoques para desarrollar de manera cada vez más rápida y eficaz. Utilizo la inteligencia artificial como apoyo estratégico para acelerar procesos, validar soluciones y mejorar productividad, siempre manteniendo altos estándares de calidad, legibilidad y mantenibilidad del código.",
+    "summary": "Soy líder técnico y desarrollador de software. En Nacer Digital lidero a varios desarrolladores en distintos proyectos y, al mismo tiempo, desarrollo los proyectos que tengo a mi cargo, llevándolos desde la idea hasta producción.\n\nNo me ato a un framework: elijo la mejor herramienta para cada proyecto y me apoyo en la inteligencia artificial para aprender rápido y desarrollar con calidad. Entiendo cada capa de un producto y me adapto rápido, sin bajar el estándar del código.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -34,24 +34,53 @@
   },
   "education": [
     {
-      "institution": "Universidad de Buenos Aires (UBA)",
-      "startDate": "Marzo 2024",
-      "area": "Ingeniería Informática - Cursando segundo año",
-      "description": "Formación universitaria orientada a los fundamentos teóricos y prácticos de la ingeniería de software, estructuras de datos, algoritmos, bases de datos y sistemas distribuidos."
-    },
-    {
-      "institution": "Formación complementaria en Desarrollo Web y Mobile",
+      "institution": "Formación autodidacta",
       "startDate": "Agosto 2022",
-      "area": "Desarrollador de software",
-      "description": "Preparación práctica para el mundo laboral a través de: \n- Aprendizaje de tecnologías modernas como React, React Native, Node.js, NestJS, FastAPI y Docker \n- Estudio constante de documentación técnica oficial y recursos especializados \n- Desarrollo de proyectos personales y colaborativos enfocados en buenas prácticas y arquitectura de software"
+      "endDate": "Actualidad",
+      "area": "Desarrollo de software",
+      "description": "Aprendo de forma autodidacta desde 2022, y es la base de toda mi carrera: pasé de estudiar por mi cuenta a liderar un equipo de desarrollo.\n- Aprendo directamente de la documentación oficial y de fuentes técnicas especializadas.\n- Consolido lo que aprendo construyendo productos reales, tanto proyectos propios como para clientes.\n- Incorporo rápido nuevas herramientas, incluida la IA, cuando aportan valor a un proyecto."
     }
   ],
   "work": [
     {
+      "name": "Nacer Digital",
+      "startDate": "Abril 2026",
+      "endDate": "Actualidad",
+      "position": "Líder técnico",
+      "summary": "En Nacer Digital creamos MVPs y productos digitales a medida para startups y empresas. Como líder técnico, guío a otros desarrolladores en sus proyectos mientras desarrollo los que tengo a mi cargo.",
+      "responsibilities": [
+        "He liderado a varios desarrolladores en proyectos paralelos, definiendo la arquitectura y revisando su código.",
+        "Desarrollo los proyectos y las nuevas funcionalidades a mi cargo, en contacto directo con los clientes."
+      ],
+      "highlights": [
+        "Liderazgo técnico",
+        "Arquitectura de software",
+        "Gestión de equipos"
+      ],
+      "url": "#"
+    },
+    {
+      "name": "Nacer Digital",
+      "startDate": "Noviembre 2025",
+      "endDate": "Marzo 2026",
+      "position": "Desarrollador de software",
+      "summary": "Ingresé como desarrollador de software, con proyectos a mi cargo de principio a fin.",
+      "responsibilities": [
+        "Desarrollé dos productos completos, desde la idea hasta producción.",
+        "Trabajé directamente con los clientes para convertir sus necesidades en soluciones."
+      ],
+      "highlights": [
+        "Desarrollo Backend",
+        "Next.js",
+        "Desarrollo Web Frontend"
+      ],
+      "url": "#"
+    },
+    {
       "name": "Neworld",
       "startDate": "Febrero 2025",
       "endDate": "Julio 2025",
-      "position": "Desarrollador Web FullStack",
+      "position": "Desarrollador de software",
       "summary": "Desarrollé una tienda online completa, implementando una pasarela de pagos con MercadoPago. Utilicé SvelteKit para construir tanto el frontend como el backend, y gestioné la base de datos PostgreSQL con Prisma como ORM. El objetivo fue crear una plataforma de e-commerce robusta y escalable.",
       "highlights": [
         "Desarrollo Backend",
@@ -59,27 +88,6 @@
         "Desarrollo Web Frontend"
       ],
       "url": "https://www.neworld.com.ar"
-    },
-    {
-      "name": "Nacer Digital",
-      "startDate": "August 2025",
-      "endDate": "February 2026",
-      "position": "FullStack Web Developer",
-      "summary": "Nacer Digital es una empresa enfocada en la creación de MVPs y soluciones digitales a medida, acompañando a startups y empresas en el diseño, desarrollo y lanzamiento de productos tecnológicos escalables y funcionales desde etapas tempranas. \nDentro de la empresa me desempeño como Fullstack Web Developer, participando activamente en el desarrollo end-to-end de los proyectos. Soy responsable de tomar productos completos y llevarlos desde la idea hasta su puesta en producción.",
-      "responsibilities": [
-        "Diseño y creación de la arquitectura de infraestructura, utilizando AWS para el despliegue y la escalabilidad de las aplicaciones.",
-        "Definición y desarrollo de la arquitectura de base de datos, asegurando rendimiento, seguridad y mantenibilidad.",
-        "Desarrollo del backend completo utilizando NestJS, implementando APIs robustas y escalables.",
-        "Desarrollo del frontend con React (Next.js), creando interfaces modernas, eficientes y orientadas a la experiencia de usuario.",
-        "Comunicación directa con clientes para entender necesidades, proponer soluciones técnicas y transformar requerimientos de negocio en productos funcionales.",
-        "Este rol me permite combinar habilidades técnicas y de comunicación, aportando valor tanto en la construcción del producto como en la toma de decisiones clave para cada proyecto."
-      ],
-      "highlights": [
-        "Backend Development",
-        "Next.js",
-        "Frontend Web Development"
-      ],
-      "url": "#"
     }
   ],
   "volunteer": [],
@@ -108,110 +116,6 @@
       "summary": "Description…"
     }
   ],
-  "skills": [
-    {
-      "name": "HTML",
-      "level": "Master",
-      "keywords": ["Desarrollo Web", "Frontend"]
-    },
-    {
-      "name": "CSS",
-      "level": "Master",
-      "keywords": ["Desarrollo Web", "Frontend", "Diseño Responsive"]
-    },
-    {
-      "name": "Tailwind",
-      "level": "Avanzado",
-      "keywords": [
-        "Desarrollo Web",
-        "Frontend",
-        "CSS Framework",
-        "Diseño Responsive"
-      ]
-    },
-    {
-      "name": "TypeScript",
-      "level": "Avanzado",
-      "keywords": [
-        "Desarrollo Web",
-        "Frontend",
-        "Backend",
-        "JavaScript Superset"
-      ]
-    },
-    {
-      "name": "Nest",
-      "level": "Master",
-      "keywords": ["Desarrollo Web", "Backend", "Servidor"]
-    },
-    {
-      "name": "Expo",
-      "level": "Master",
-      "keywords": ["Desarrollo Mobile", "Frontend"]
-    },
-    {
-      "name": "Kotlin",
-      "level": "Master",
-      "keywords": ["Desarrollo Mobile", "Frontend"]
-    },
-    {
-      "name": "Node",
-      "level": "Avanzado",
-      "keywords": ["Desarrollo Web", "Backend", "JavaScript", "Servidor"]
-    },
-    {
-      "name": "Postgresql",
-      "level": "Avanzado",
-      "keywords": [
-        "Bases de Datos",
-        "SQL",
-        "Almacenamiento de Datos",
-        "Backend"
-      ]
-    },
-    {
-      "name": "Git",
-      "level": "Avanzado",
-      "keywords": ["Control de Versiones", "Colaboración", "Código Fuente"]
-    },
-    {
-      "name": "GitHub",
-      "level": "Avanzado",
-      "keywords": [
-        "Control de Versiones",
-        "Colaboración",
-        "Código Fuente",
-        "Git"
-      ]
-    },
-    {
-      "name": "Next.js",
-      "level": "Avanzado",
-      "keywords": [
-        "Desarrollo Web",
-        "Frontend",
-        "React Framework",
-        "SSR",
-        "Static Generation"
-      ]
-    },
-    {
-      "name": "Svelte",
-      "level": "Avanzado",
-      "keywords": [
-        "Desarrollo Web",
-        "Frontend",
-        "Backend",
-        "Sveltekit Framework",
-        "SSR"
-      ]
-    },
-    {
-      "name": "React",
-      "level": "Avanzado",
-      "keywords": ["Desarrollo Web", "Frontend", "JavaScript Library", "UI"]
-    }
-  ],
   "languages": [
     {
       "language": "Spanish",
@@ -232,140 +136,6 @@
     {
       "name": "Jane Doe",
       "reference": "Reference…"
-    }
-  ],
-  "youtube": [
-    {
-      "subtitle": "Aplicación de chat",
-      "href": "https://youtu.be/LcIah3_qzkA",
-      "src": "https://res.cloudinary.com/difikt7so/image/upload/v1759157706/github/t2jwmbdqg6ribbdqo71v.png",
-      "summary": "En este video te muestro el resultado final del desarrollo de un chat en tiempo real con React Native (Expo) y FastAPI"
-    },
-    {
-      "subtitle": "Neworld Tienda Online",
-      "href": "https://youtu.be/GOvAkVx29Q0",
-      "src": "https://res.cloudinary.com/difikt7so/image/upload/v1762969124/github/jne2ktuzovirnluma9aa.jpg",
-      "summary": "Desarrollé una tienda online completa, implementando una pasarela de pagos con MercadoPago. Utilicé SvelteKit para construir tanto el frontend como el backend, y gestioné la base de datos PostgreSQL con Prisma como ORM."
-    },
-    {
-      "subtitle": "Convierte tus PDFs en exámenes con IA",
-      "href": "https://youtu.be/Z7u6fW4-18k",
-      "src": "https://res.cloudinary.com/difikt7so/image/upload/v1762976895/github/y0bmwyk4hvgjuwnddm80.jpg",
-      "summary": "Desarrolle una aplicación web que transforma documentos PDF en cuestionarios de opción múltiple utilizando inteligencia artificial. Su objetivo es ayudar a estudiantes y profesionales a practicar para exámenes de forma más interactiva."
-    }
-  ],
-  "projects": [
-    {
-      "name": "Neworld tienda",
-      "isActive": true,
-      "description": "Desarrollo de una tienda de tecnología completamente funcional, con integración de la pasarela de pagos de MercadoPago para procesar transacciones de forma segura.",
-      "highlights": [
-        "Desarrollo Web Frontend",
-        "Desarrollo Backend",
-        "Sveltekit"
-      ],
-      "url": "https://www.neworld.com.ar"
-    },
-    {
-      "name": "Choices AI",
-      "isActive": true,
-      "description": "Transforma documentos PDF en cuestionarios de opción múltiple utilizando inteligencia artificial. Su objetivo es ayudar a estudiantes y profesionales a practicar para exámenes de forma más interactiva.",
-      "highlights": [
-        "Desarrollo Web Frontend",
-        "Desarrollo Backend",
-        "NextJs & Tailwind"
-      ],
-      "url": "https://choices-ai.vercel.app/"
-    },
-    {
-      "name": "CalAI",
-      "isActive": false,
-      "description": "Mediante inteligencia artificial, nos ayudará a obtener las calorías y las propiedades nutricionales de la comida que vamos a ingerir con solo tomarle una foto. Podremos guardar esa información y hacer un seguimiento diario de nuestra ingesta calórica para observar cómo comemos a lo largo del tiempo",
-      "highlights": ["Desarrollo Mobile", "React native & Expo"],
-      "github": "https://github.com/carlosmgonzalez/calai"
-    },
-    {
-      "name": "ChatGPT web",
-      "isActive": false,
-      "description": "Clon de ChatGPT con funcionalidades avanzadas, incluyendo generación de imágenes y audio mediante la integración con la API de OpenAI.",
-      "highlights": ["Desarrollo Web Frontend", "React"],
-      "github": "https://github.com/carlosmgonzalez/chatgpt-app-react"
-    },
-    {
-      "name": "ChatGPT mobile",
-      "isActive": false,
-      "description": "Versión móvil del clon de ChatGPT, desarrollada con React Native y Expo, que permite la generación de imágenes y audio en dispositivos móviles.",
-      "highlights": ["Desarrollo Mobile", "React native & Expo"],
-      "github": "https://github.com/carlosmgonzalez/chatgpt-app-react-native"
-    },
-    {
-      "name": "Helpy",
-      "isActive": true,
-      "description": "Una plataforma web para conectar a los usuarios con profesionales locales a través de un mapa interactivo, facilitando la búsqueda y el contacto con expertos para resolver necesidades de servicio de forma rápida y eficiente",
-      "highlights": [
-        "Desarrollo Web Frontend",
-        "Desarrollo Backend",
-        "Sveltekit"
-      ],
-      "url": "https://www.helpy.work",
-      "github": "https://github.com/carlosmgonzalez/helpy"
-    },
-    {
-      "name": "ChatGPT backend",
-      "isActive": false,
-      "description": "API RESTful construida con NestJS para gestionar las solicitudes del cliente y la integración con la API de OpenAI, sirviendo como el cerebro de la aplicación.",
-      "highlights": ["Desarrollo Backend", "NestJs", "OpenAi"],
-      "github": "https://github.com/carlosmgonzalez/chatgpt-app-nest"
-    },
-    {
-      "name": "Tienda teslo mobile",
-      "isActive": false,
-      "description": "Aplicación móvil de e-commerce para una tienda de ropa, desarrollada con React Native y Expo para ofrecer una experiencia de compra fluida.",
-      "highlights": ["Desarrollo Mobile", "React Native & Expo"],
-      "github": "https://github.com/carlosmgonzalez/teslo-app-react-native"
-    },
-    {
-      "name": "Tienda teslo web",
-      "isActive": true,
-      "description": "Plataforma web de e-commerce completa para una tienda de ropa, construida con Next.js y Tailwind CSS para un rendimiento óptimo y un diseño moderno.",
-      "highlights": ["Desarrollo Web Full-Stack", "NextJs & Tailwind"],
-      "url": "https://teslo-shop-next14.vercel.app/",
-      "github": "https://github.com/carlosmgonzalez/teslo-shop-next14"
-    },
-    {
-      "name": "Tienda teslo backend",
-      "isActive": false,
-      "description": "API REST robusta desarrollada con NestJS, diseñada para gestionar productos, pedidos y autenticación de usuarios para la plataforma Teslo.",
-      "highlights": ["Desarrollo Backend", "NestJs"],
-      "github": "https://github.com/midudev/teslo-shop-nest"
-    },
-    {
-      "name": "Habla con tu pdf",
-      "isActive": false,
-      "description": "Aplicación web que permite a los usuarios interactuar con sus documentos PDF, haciendo preguntas y obteniendo respuestas basadas en el contenido del archivo.",
-      "highlights": ["Desarrollo Web Full-Stack", "NextJs & Tailwind"],
-      "github": "https://github.com/carlosmgonzalez/chat-with-pdf-next"
-    },
-    {
-      "name": "Spotify clone",
-      "isActive": false,
-      "description": "Clon funcional de Spotify que permite explorar álbumes y reproducir canciones, construido con Astro, React y Tailwind para una interfaz rápida y moderna.",
-      "highlights": ["Desarrollo Web Full-Stack", "Astro, React & Tailwind"],
-      "github": "https://github.com/carlosmgonzalez/spotify-clone"
-    },
-    {
-      "name": "Kotflix",
-      "isActive": false,
-      "description": "Aplicación móvil para explorar películas en cartelera, ver detalles como la sinopsis y el elenco. Desarrollada de forma nativa para Android con Kotlin.",
-      "highlights": ["Desarrollo Mobile", "Kotlin & Android"],
-      "github": "https://github.com/carlosmgonzalez/kotflix"
-    },
-    {
-      "name": "Tareas",
-      "isActive": false,
-      "description": "Aplicación móvil de gestión de tareas con autenticación de usuarios y almacenamiento de datos en la nube, utilizando Firebase y React Native.",
-      "highlights": ["Desarrollo Mobile", "React Native & Expo", "Firebase"],
-      "github": "https://github.com/carlosmgonzalez/my-todo-app-rn"
     }
   ]
 }

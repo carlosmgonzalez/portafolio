@@ -1,0 +1,203 @@
+---
+import Section from "../Section.astro";
+
+interface Props {
+  title: string;
+  lang: "es" | "en";
+  profileUrl: string;
+}
+
+const { title, lang, profileUrl } = Astro.props;
+
+const text = {
+  es: { loading: "Cargando actividad…", less: "Menos", more: "Más", profile: "Ver perfil en GitHub" },
+  en: { loading: "Loading activity…", less: "Less", more: "More", profile: "View GitHub profile" },
+}[lang];
+---
+
+<Section title={title}>
+  <div class="github-activity" data-github-activity data-lang={lang}>
+    <p class="summary" data-summary>{text.loading}</p>
+
+    <div class="scroll" data-scroll>
+      <div class="months" data-months></div>
+      <div class="grid" data-grid></div>
+    </div>
+
+    <div class="footer">
+      <a href={profileUrl} target="_blank" rel="noopener noreferrer">{text.profile}</a>
+      <div class="legend" aria-hidden="true">
+        <span>{text.less}</span>
+        {[0, 1, 2, 3, 4].map((level) => <span class="cell" data-level={level} />)}
+        <span>{text.more}</span>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  interface Day {
+    date: string;
+    count: number;
+    level: number;
+  }
+
+  const TEXT = {
+    es: {
+      total: (n: number, days: number) => `${n.toLocaleString("es")} contribuciones y ${days} días con actividad en el último año`,
+      day: (n: number, date: string) => `${n} ${n === 1 ? "contribución" : "contribuciones"} el ${date}`,
+      error: "No se pudo cargar la actividad.",
+    },
+    en: {
+      total: (n: number, days: number) => `${n.toLocaleString("en")} contributions and ${days} active days in the last year`,
+      day: (n: number, date: string) => `${n} ${n === 1 ? "contribution" : "contributions"} on ${date}`,
+      error: "Could not load the activity.",
+    },
+  };
+
+  const parseDate = (date: string) => new Date(`${date}T00:00:00Z`);
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-github-activity]")) {
+    const lang = root.dataset.lang === "en" ? "en" : "es";
+    const t = TEXT[lang];
+    const summary = root.querySelector<HTMLElement>("[data-summary]")!;
+    const grid = root.querySelector<HTMLElement>("[data-grid]")!;
+    const months = root.querySelector<HTMLElement>("[data-months]")!;
+    const scroll = root.querySelector<HTMLElement>("[data-scroll]")!;
+    const monthFormat = new Intl.DateTimeFormat(lang, { month: "short", timeZone: "UTC" });
+    const dayFormat = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+    fetch("/api/github-contributions")
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then(({ total, weeks }: { total: number; weeks: Day[][] }) => {
+        const activeDays = weeks.flat().filter((day) => day.count > 0).length;
+        summary.textContent = t.total(total, activeDays);
+
+        let lastMonth = -1;
+        weeks.forEach((week, column) => {
+          for (const day of week) {
+            const date = parseDate(day.date);
+            const cell = document.createElement("span");
+            cell.className = "cell";
+            cell.dataset.level = String(day.level);
+            cell.style.gridColumn = String(column + 1);
+            cell.style.gridRow = String(date.getUTCDay() + 1);
+            cell.title = t.day(day.count, dayFormat.format(date));
+            grid.append(cell);
+          }
+
+          // Label a column when a new month starts in it (skip a cramped first label).
+          const month = parseDate(week[week.length - 1].date).getUTCMonth();
+          if (month !== lastMonth) {
+            if (lastMonth !== -1 || week.length === 7) {
+              const label = document.createElement("span");
+              label.textContent = monthFormat.format(parseDate(week[week.length - 1].date));
+              label.style.gridColumn = `${column + 1} / span 3`;
+              months.append(label);
+            }
+            lastMonth = month;
+          }
+        });
+
+        scroll.scrollLeft = scroll.scrollWidth;
+      })
+      .catch(() => {
+        summary.textContent = t.error;
+        scroll.hidden = true;
+      });
+  }
+</script>
+
+<style>
+  .github-activity {
+    --cell: 10px;
+    --gap: 3px;
+  }
+
+  .summary {
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .scroll {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .months,
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(53, var(--cell));
+    column-gap: var(--gap);
+    width: max-content;
+  }
+
+  .months {
+    height: 16px;
+    font-size: 0.7rem;
+    color: #555;
+  }
+
+  .grid {
+    grid-template-rows: repeat(7, var(--cell));
+    row-gap: var(--gap);
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #555;
+  }
+
+  .footer a {
+    color: #111;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+  }
+
+  .legend span:first-child {
+    margin-right: 4px;
+  }
+
+  .legend span:last-child {
+    margin-left: 4px;
+  }
+
+  .github-activity :global(.cell) {
+    display: block;
+    width: var(--cell);
+    height: var(--cell);
+    border-radius: 2px;
+    background: #ebedf0;
+  }
+
+  .github-activity :global(.cell[data-level="1"]) {
+    background: #9be9a8;
+  }
+
+  .github-activity :global(.cell[data-level="2"]) {
+    background: #40c463;
+  }
+
+  .github-activity :global(.cell[data-level="3"]) {
+    background: #30a14e;
+  }
+
+  .github-activity :global(.cell[data-level="4"]) {
+    background: #216e39;
+  }
+</style>
