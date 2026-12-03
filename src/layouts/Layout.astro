@@ -81,6 +81,15 @@ const ogImage =
 <style is:global>
   :root {
     color-scheme: light;
+    /* Type scale: every section takes its sizes from here. */
+    --text-xs: 0.72rem; /* chips, small labels */
+    --text-sm: 0.8rem; /* dates, links, meta */
+    --text-base: 0.9rem; /* body text, subtitles */
+    --text-md: 1rem; /* item titles: company, institution */
+    --text-lg: 1.25rem; /* featured titles */
+    --text-xl: 1.5rem; /* section titles */
+    --text-2xl: 2rem; /* page title */
+
     --color-bg: #fff;
     --color-heading: #111;
     --color-subheading: #222;
@@ -96,6 +105,9 @@ const ogImage =
     --color-contrib-2: #40c463;
     --color-contrib-3: #30a14e;
     --color-contrib-4: #216e39;
+    /* Accent: same green as the GitHub activity cells, used for small highlights. */
+    --color-accent: var(--color-contrib-3);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
   }
 
   /* Dark only on screen: printing always uses the light theme. */
@@ -117,6 +129,7 @@ const ogImage =
       --color-contrib-2: #006d32;
       --color-contrib-3: #26a641;
       --color-contrib-4: #39d353;
+      --color-accent: var(--color-contrib-4);
     }
   }
 
@@ -186,11 +199,15 @@ const ogImage =
 
   p {
     color: var(--color-text);
-    font-size: 0.9rem;
+    font-size: var(--text-base);
     line-height: 1.5;
     margin: 0;
     text-wrap: pretty;
     white-space: pre-line;
+  }
+
+  .accent {
+    color: var(--color-accent);
   }
 
   .print {

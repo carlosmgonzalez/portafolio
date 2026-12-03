@@ -4,9 +4,10 @@ import Education from "@/components/sections/Education.astro";
 import Experience from "@/components/sections/Experience.astro";
 import GithubActivity from "@/components/sections/GithubActivity.astro";
 import Hero from "@/components/sections/Hero.astro";
+import Projects from "@/components/sections/Projects.astro";
 import Layout from "../layouts/Layout.astro";
 
-import { basics, education, work } from "messages/en.json";
+import { basics, education, projects, work } from "messages/en.json";
 
 const { name, label } = basics;
 const github = basics.profiles.find((p) => p.network === "GitHub");
@@ -19,7 +20,8 @@ const github = basics.profiles.find((p) => p.network === "GitHub");
   <main>
     <Hero href="/spanish" basics={basics} />
     <About title="About me" summary={basics.summary} />
-    <Experience title="Work experience" work={work} />
+    <Projects title="Projects" lang="en" projects={projects} />
+    <Experience title="Work experience" lang="en" work={work} />
     {github && <GithubActivity title="GitHub activity" lang="en" profileUrl={github.url} />}
     <Education title="Education" education={education} />
   </main>

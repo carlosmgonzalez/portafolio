@@ -1,0 +1,47 @@
+---
+// Text button that opens the Modal with the given id.
+interface Props {
+  target: string;
+  label: string;
+}
+
+const { target, label } = Astro.props;
+---
+
+<button type="button" class="details-button no-print" data-open-dialog={target} aria-haspopup="dialog">
+  {label} <span aria-hidden="true">→</span>
+</button>
+
+<style>
+  .details-button {
+    width: fit-content;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .details-button span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .details-button:hover,
+  .details-button:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .details-button:hover span {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .details-button span {
+      transition: none;
+    }
+  }
+</style>

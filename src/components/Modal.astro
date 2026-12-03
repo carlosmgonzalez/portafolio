@@ -1,0 +1,138 @@
+---
+// Native <dialog> modal. Open it with any element carrying data-open-dialog="<id>"
+// (see DetailsButton.astro). Closes with the × button, Esc or a click on the backdrop.
+interface Props {
+  id: string;
+  title: string;
+  closeLabel: string;
+}
+
+const { id, title, closeLabel } = Astro.props;
+---
+
+<dialog id={id} aria-labelledby={`${id}-title`} class="modal">
+  <div class="modal-header">
+    <div>
+      <h3 id={`${id}-title`}>{title}</h3>
+      <slot name="meta" />
+    </div>
+    <form method="dialog" class="no-print">
+      <button type="submit" class="close" aria-label={closeLabel}>×</button>
+    </form>
+  </div>
+
+  <slot />
+</dialog>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLElement>("[data-open-dialog]")) {
+    const dialog = document.getElementById(button.dataset.openDialog ?? "");
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+
+    button.addEventListener("click", () => dialog.showModal());
+    // Clicking the backdrop (outside the box) closes it.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .modal {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 64px);
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    background: var(--color-bg);
+    color: var(--color-heading);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
+  }
+
+  .modal[open] {
+    animation: modal-in 0.18s ease-out;
+  }
+
+  .modal::backdrop {
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(3px);
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-icon);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .close:hover {
+    color: var(--color-accent);
+    background: var(--color-hover-bg);
+    border-color: var(--color-hover-border);
+  }
+
+  /* Subsection titles inside the modal's content. */
+  .modal :global(h5) {
+    margin: 16px 0 8px;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-subheading);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal[open] {
+      animation: none;
+    }
+  }
+
+  /* On paper there are no modals: print the content in place. */
+  @media print {
+    .modal {
+      display: block;
+      position: static;
+      width: auto;
+      max-height: none;
+      margin: 6px 0 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .modal-header {
+      display: none;
+    }
+  }
+</style>

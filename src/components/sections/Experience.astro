@@ -1,9 +1,11 @@
 ---
+import DetailsButton from "../DetailsButton.astro";
+import Modal from "../Modal.astro";
 import Section from "../Section.astro";
 
 interface Props {
   title: string;
-  responsibilitiesTitle?: string;
+  lang: "es" | "en";
   work: {
     name: string;
     startDate: string;
@@ -16,110 +18,175 @@ interface Props {
   }[];
 }
 
-const { title, work, responsibilitiesTitle = "Responsibilities" } = Astro.props;
+const { title, lang, work } = Astro.props;
+
+const text = {
+  es: { details: "Ver detalles", responsibilities: "Responsabilidades", close: "Cerrar" },
+  en: { details: "View details", responsibilities: "Responsibilities", close: "Close" },
+}[lang];
+
+const hasLink = (url: string) => url && url !== "#";
 ---
 
 <Section title={title}>
-  <ul>
+  <ol class="timeline">
     {
-      work.map(
-        ({ name, startDate, endDate, position, summary, highlights, url, responsibilities }) => {
-          return (
-            <li>
-              <article>
-                <header>
-                  <div>
-                    <h3>
-                      <a href={url} title={`Ver ${name}`} target="_blank">
-                        {name}
-                      </a>
-                    </h3>
-                    <h4>{position}</h4>
-                  </div>
+      work.map(({ name, startDate, endDate, position, summary, url, responsibilities }, index) => {
+        const dialogId = `experience-${index}`;
+        const hasDetails = Boolean(summary || responsibilities?.length);
 
-                  <div>
-                    <time>{startDate}</time>
-                    {" - "}
-                    <time>{endDate}</time>
-                  </div>
-                </header>
-
-                <footer>
-                  <p>{summary}</p>
-
-                  {responsibilities && (
-                    <>
-                      <h4 class="responsibilities-title">{responsibilitiesTitle}:</h4>
-                      {responsibilities.map((responsibility) => <p>- {responsibility}</p>)}
-                    </>
+        return (
+          <li>
+            <span class="dot" aria-hidden="true" />
+            <article>
+              <header>
+                <h3>
+                  {hasLink(url) ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {name}
+                    </a>
+                  ) : (
+                    name
                   )}
-                </footer>
-              </article>
-            </li>
-          );
-        },
-      )
+                </h3>
+                <time>
+                  {startDate} - {endDate}
+                </time>
+              </header>
+              <h4>{position}</h4>
+
+              {hasDetails && <DetailsButton target={dialogId} label={text.details} />}
+            </article>
+
+            {hasDetails && (
+              <Modal id={dialogId} title={name} closeLabel={text.close}>
+                <div slot="meta" class="modal-meta">
+                  <h4>{position}</h4>
+                  <time>
+                    {startDate} - {endDate}
+                  </time>
+                </div>
+
+                {summary && <p>{summary}</p>}
+
+                {responsibilities && responsibilities.length > 0 && (
+                  <>
+                    <h5>{text.responsibilities}</h5>
+                    <ul>
+                      {responsibilities.map((responsibility) => (
+                        <li>
+                          <p>
+                            <span class="accent">-</span> {responsibility}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </Modal>
+            )}
+          </li>
+        );
+      })
     }
-  </ul>
+  </ol>
 </Section>
 
+
 <style>
-  ul {
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 26px;
+    margin-top: 12px;
   }
 
-  /* Line between entries so it's clear where each one starts. */
-  li + li {
-    border-top: 1px solid var(--color-border);
-    padding-top: 28px;
+  .timeline > li {
+    position: relative;
+    padding-left: 28px;
   }
 
-  article h3 {
-    font-weight: 500;
-    color: var(--color-heading);
-    margin-bottom: 4px;
+  /* Line joining the dots, from this one down to the next. */
+  .timeline > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    height: calc(100% + 26px);
+    width: 2px;
+    background: var(--color-border);
   }
 
-  article a {
-    color: var(--color-heading);
-  }
-
-  article a:hover {
-    text-decoration: underline;
-  }
-
-  article h4 {
-    color: var(--color-subheading);
-    font-weight: 400;
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
   }
 
   header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 4px;
+    align-items: baseline;
+    gap: 12px;
   }
 
-  footer p {
-    white-space: pre-line;
+  h3 {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--color-heading);
   }
 
-  .responsibilities-title {
-    margin-top: 10px;
+  h3 a {
+    color: var(--color-heading);
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    color: var(--color-subheading);
+    font-weight: 400;
+    margin-top: 2px;
   }
 
   time {
     color: var(--color-muted);
-    font-size: 0.85rem;
-    min-width: 102px;
+    font-size: var(--text-sm);
+    white-space: nowrap;
     cursor: default;
   }
 
+  .modal-meta time {
+    display: block;
+    margin-top: 4px;
+  }
+
+
   @media (width <= 700px) {
+    header {
+      flex-direction: column;
+      gap: 2px;
+    }
+
     time {
-      text-align: right;
+      white-space: normal;
+    }
+  }
+
+  @media print {
+    .dot {
+      box-shadow: none;
     }
   }
 </style>

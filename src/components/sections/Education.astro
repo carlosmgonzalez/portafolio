@@ -20,13 +20,6 @@ const { title, education } = Astro.props;
     {
       education.map(
         ({ institution, startDate, endDate, area, description }) => {
-          let years;
-          if (endDate) {
-            years = `${startDate} - ${endDate}`;
-          } else {
-            years = `${startDate}`;
-          }
-
           return (
             <li>
               <article>
@@ -36,11 +29,20 @@ const { title, education } = Astro.props;
                     <h4>{area}</h4>
                   </div>
 
-                  <time>{years}</time>
+                  <time>
+                    {startDate}
+                    {endDate && ` - ${endDate}`}
+                  </time>
                 </header>
 
                 <footer>
-                  <p>{description}</p>
+                  {description.split("\n").map((line) =>
+                    line.startsWith("- ") ? (
+                      <p><span class="accent">-</span> {line.slice(2)}</p>
+                    ) : (
+                      <p>{line}</p>
+                    ),
+                  )}
                 </footer>
               </article>
             </li>
@@ -59,11 +61,13 @@ const { title, education } = Astro.props;
   }
 
   article h3 {
-    font-weight: 500;
+    font-size: var(--text-md);
+    font-weight: 600;
     color: var(--color-heading);
   }
 
   article h4 {
+    font-size: var(--text-base);
     color: var(--color-subheading);
     font-weight: 400;
   }
@@ -77,7 +81,7 @@ const { title, education } = Astro.props;
 
   time {
     color: var(--color-muted);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     min-width: 102px;
   }
 

@@ -1,0 +1,347 @@
+---
+import DetailsButton from "../DetailsButton.astro";
+import Modal from "../Modal.astro";
+import Section from "../Section.astro";
+import type { Project } from "@/cv";
+
+interface Props {
+  title: string;
+  lang: "es" | "en";
+  projects: Project[];
+}
+
+const { title, lang, projects } = Astro.props;
+
+const text = {
+  es: { built: "Qué construí", stack: "Tecnologías", traction: "Estado del proyecto", visit: "Visitar", details: "Ver detalles", close: "Cerrar", done: "Hecho", current: "En curso", next: "Siguiente" },
+  en: { built: "What I built", stack: "Technologies", traction: "Project status", visit: "Visit", details: "View details", close: "Close", done: "Done", current: "In progress", next: "Next" },
+}[lang];
+---
+
+<Section title={title}>
+  <ul class="projects">
+    {
+      projects.map(({ name, url, logo, status, tagline, summary, highlights, stack, milestones }, index) => (
+        <li>
+          <article class="project">
+            <header>
+              <a href={url} target="_blank" rel="noopener noreferrer" class="logo" aria-label={`${text.visit} ${name}`}>
+                <img src={logo} alt="" width="88" height="88" />
+              </a>
+              <div class="heading">
+                <div class="title-row">
+                  <h3>
+                    <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+                  </h3>
+                  <span class="status"><span class="dot" aria-hidden="true" />{status}</span>
+                </div>
+                <p class="tagline">{tagline}</p>
+                <a class="visit no-print" href={url} target="_blank" rel="noopener noreferrer">
+                  {url.replace(/^https?:\/\//, "")} ↗
+                </a>
+                <span class="print">{url}</span>
+              </div>
+            </header>
+
+            <p>{summary}</p>
+
+            <h4>{text.built}</h4>
+            <ul class="highlights">
+              {highlights.map((highlight) => <li><p><span class="accent">-</span> {highlight}</p></li>)}
+            </ul>
+
+            <DetailsButton target={`project-${index}`} label={text.details} />
+
+            <Modal id={`project-${index}`} title={name} closeLabel={text.close}>
+              <p slot="meta" class="tagline">{tagline}</p>
+
+              <h5>{text.traction}</h5>
+              <ol class="milestones">
+                {milestones.map(({ label, status }) => (
+                  <li data-status={status}>
+                    <span class="marker" aria-hidden="true">{status === "done" ? "✓" : ""}</span>
+                    <span class="label">{label}</span>
+                    <span class="visually-hidden">({text[status as "done" | "current" | "next"]})</span>
+                  </li>
+                ))}
+              </ol>
+
+              <h5>{text.stack}</h5>
+              <ul class="stack">
+                {stack.map((item) => <li>{item}</li>)}
+              </ul>
+            </Modal>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .milestones {
+    margin-bottom: 8px;
+  }
+
+  header {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  .logo:hover {
+    opacity: 0.85;
+  }
+
+  .logo img {
+    display: block;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  h3 a {
+    color: var(--color-heading);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: live 2s ease-in-out infinite;
+  }
+
+  @keyframes live {
+    0%, 100% { box-shadow: 0 0 0 0 var(--color-accent); }
+    50% { box-shadow: 0 0 0 4px transparent; }
+  }
+
+  .tagline {
+    color: var(--color-subheading);
+    font-size: var(--text-base);
+  }
+
+  .visit {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    width: fit-content;
+  }
+
+  .visit:hover {
+    color: var(--color-heading);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+  }
+
+  h4 {
+    color: var(--color-subheading);
+    font-weight: 600;
+    font-size: var(--text-base);
+    margin-top: 4px;
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Milestones: a progress line through each step. */
+  .milestones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+
+  .milestones li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .milestones li + li::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--color-border);
+    z-index: 0;
+  }
+
+  .milestones li[data-status="done"] + li::before,
+  .milestones li[data-status="done"] + li[data-status="current"]::before {
+    background: var(--color-accent);
+  }
+
+  .marker {
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    border: 2px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-bg);
+  }
+
+  [data-status="done"] .marker {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  [data-status="current"] .marker {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+  }
+
+  [data-status="current"] .marker::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: live 2s ease-in-out infinite;
+  }
+
+  .label {
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    color: var(--color-muted);
+  }
+
+  [data-status="done"] .label,
+  [data-status="current"] .label {
+    color: var(--color-subheading);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .stack li {
+    font-size: var(--text-xs);
+    color: var(--color-label);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (width <= 700px) {
+    header {
+      align-items: flex-start;
+    }
+
+    .logo img {
+      width: 64px;
+      height: 64px;
+    }
+
+    /* Vertical timeline on narrow screens. */
+    .milestones {
+      grid-auto-flow: row;
+      gap: 12px;
+    }
+
+    .milestones li {
+      flex-direction: row;
+      text-align: left;
+      padding: 0;
+    }
+
+    .milestones li + li::before {
+      top: auto;
+      bottom: 50%;
+      right: auto;
+      left: 11px;
+      width: 2px;
+      height: calc(100% + 12px);
+    }
+
+    .label {
+      font-size: var(--text-sm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot,
+    [data-status="current"] .marker::after {
+      animation: none;
+    }
+
+    .logo {
+      transition: none;
+    }
+  }
+
+</style>

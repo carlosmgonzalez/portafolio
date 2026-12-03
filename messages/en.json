@@ -31,6 +31,59 @@
       }
     ]
   },
+  "projects": [
+    {
+      "name": "Microbot",
+      "url": "https://microbot.semantico.xyz",
+      "logo": "/projects/microbot.svg",
+      "status": "Live",
+      "tagline": "An AI agent that connects to your tools and actually knows your context.",
+      "summary": "I designed, built and launched Microbot on my own, from idea to production. It's an assistant with persistent chat and long-term memory that plugs into Gmail, Google Calendar, GitHub, ClickUp and more, reads the WhatsApp groups you choose and runs scheduled missions for you.",
+      "highlights": [
+        "Connects to any remote MCP server with standard OAuth.",
+        "Long-term memory with embeddings, so it remembers what matters across conversations and tools.",
+        "Scheduled missions that run on their own, plus voice and WhatsApp group context.",
+        "Subscriptions: free trial, plans with AI spending caps and cost tracking for every model call."
+      ],
+      "stack": [
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "OpenAI",
+        "MCP",
+        "SwiftUI",
+        "Next.js",
+        "Better Auth",
+        "Polar"
+      ],
+      "milestones": [
+        {
+          "label": "Product built",
+          "status": "done"
+        },
+        {
+          "label": "Subscriptions live",
+          "status": "done"
+        },
+        {
+          "label": "Public launch",
+          "status": "current"
+        },
+        {
+          "label": "First 10 users",
+          "status": "next"
+        },
+        {
+          "label": "First paying customer",
+          "status": "next"
+        },
+        {
+          "label": "100 users",
+          "status": "next"
+        }
+      ]
+    }
+  ],
   "education": [
     {
       "institution": "Self-taught training",
@@ -87,54 +140,6 @@
         "Frontend Web Development"
       ],
       "url": "https://www.neworld.com.ar"
-    }
-  ],
-  "volunteer": [],
-  "awards": [
-    {
-      "title": "Award",
-      "date": "2014-11-01",
-      "awarder": "Company",
-      "summary": "There is no spoon."
-    }
-  ],
-  "certificates": [
-    {
-      "name": "Certificate",
-      "date": "2021-11-07",
-      "issuer": "Company",
-      "url": "https://certificate.com"
-    }
-  ],
-  "publications": [
-    {
-      "name": "Publication",
-      "publisher": "Company",
-      "releaseDate": "2014-10-01",
-      "url": "https://publication.com",
-      "summary": "Description…"
-    }
-  ],
-  "languages": [
-    {
-      "language": "Spanish",
-      "fluency": "Native speaker"
-    },
-    {
-      "language": "English",
-      "fluency": "Advanced"
-    }
-  ],
-  "interests": [
-    {
-      "name": "Wildlife",
-      "keywords": ["Ferrets", "Unicorns"]
-    }
-  ],
-  "references": [
-    {
-      "name": "Jane Doe",
-      "reference": "Reference…"
     }
   ]
 }

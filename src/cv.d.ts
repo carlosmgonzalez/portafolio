@@ -1,14 +1,8 @@
 export interface CV {
   basics: Basics;
   work: Array<Work>;
-  volunteer: Array<Volunteer>;
+  projects: Array<Project>;
   education: Array<Education>;
-  awards: Array<Awards>;
-  certificates: Array<Certificates>;
-  publications: Array<Publications>;
-  languages: Array<Languages>;
-  interests: Array<Interests>;
-  references: Array<References>;
 }
 
 interface Basics {
@@ -49,39 +43,6 @@ interface Work {
 
 type DateStr = `${string}-${string}-${string}`;
 
-interface Volunteer {
-  organization: string;
-  position: string;
-  url: string;
-  startDate: DateStr;
-  endDate: DateStr;
-  summary: string;
-  highlights: Highlight;
-}
-
-
-interface Awards {
-  title: string;
-  date: string;
-  awarder: string;
-  summary: string;
-}
-
-interface Certificates {
-  name: string;
-  date: DateStr;
-  issuer: string;
-  url: string;
-}
-
-interface Publications {
-  name: string;
-  publisher: string;
-  releaseDate: DateStr;
-  url: string;
-  summary: string;
-}
-
 interface Education {
   institution: string;
   url: string;
@@ -93,39 +54,22 @@ interface Education {
   courses: Array<string>;
 }
 
-interface Languages {
-  language: Language;
-  fluency: string;
-}
-
-type Language =
-  | "Spanish"
-  | "English"
-  | "German"
-  | "France"
-  | "Italian"
-  | "Korean"
-  | "Portuguese"
-  | "Chinese"
-  | "Arabic"
-  | "Dutch"
-  | "Finnish"
-  | "Russian"
-  | "Turkish"
-  | "Hindi"
-  | "Bengali"
-  | string;
-
-
-
-interface Interests {
-  name: string;
-  keywords: Array<string>;
-}
-
-interface References {
-  name: string;
-  reference: string;
-}
-
 type Highlight = Array<String>;
+
+export interface Project {
+  name: string;
+  url: string;
+  logo: string;
+  status: string;
+  tagline: string;
+  summary: string;
+  highlights: Array<string>;
+  stack: Array<string>;
+  milestones: Array<Milestone>;
+}
+
+interface Milestone {
+  label: string;
+  // "done" | "current" | "next"
+  status: string;
+}
