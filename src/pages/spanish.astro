@@ -12,7 +12,11 @@ const { name, label } = basics;
 const github = basics.profiles.find((p) => p.network === "GitHub");
 ---
 
-<Layout title={`Portafolio de ${name} - ${label}`}>
+<Layout
+  title={`${name} | ${label}`}
+  description="Líder técnico y desarrollador de software. Lidero equipos de desarrollo y llevo productos digitales desde la idea hasta producción."
+  lang="es"
+>
   <main>
     <Hero href="/" basics={basics} />
     <About title="Sobre mí" summary={basics.summary} />

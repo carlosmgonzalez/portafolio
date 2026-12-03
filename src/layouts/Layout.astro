@@ -1,65 +1,76 @@
 ---
 import Analytics from "@vercel/analytics/astro";
 
+import { basics } from "messages/en.json";
+
 interface Props {
   title: string;
+  description: string;
+  lang?: "en" | "es";
 }
 
-const { title } = Astro.props;
+const { title, description, lang = "en" } = Astro.props;
 
-import { basics } from "messages/en.json";
-const { image, summary, url } = basics;
+const { image, url } = basics;
+const pageUrl = new URL(lang === "es" ? "spanish" : "", url).href;
+const ogImage =
+  "https://res.cloudinary.com/difikt7so/image/upload/v1746037219/me/biuicjx5yryukteeel8h.png";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Applies the theme before the first paint so there is no flash of the wrong theme. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const stored = () => {
+          try {
+            return localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        };
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", theme === "dark" ? "#0f0f10" : "#ffffff");
+        };
+        apply(stored() ?? (media.matches ? "dark" : "light"));
+        // Follow the system theme while the visitor hasn't picked one.
+        media.addEventListener("change", (event) => {
+          if (!stored()) apply(event.matches ? "dark" : "light");
+        });
+      })();
+    </script>
     <title>{title}</title>
-    <meta name="description" content={summary} />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/me.webp" />
     <link rel="preload" as="image" href={image} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Primary Meta Tags -->
-    <meta name="title" content="Carlos Mario Gonzalez - Software Developer" />
-    <meta
-      name="description"
-      content="I'm Carlos Mario, web and mobile developer. Check out my projects!"
-    />
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
-    <meta
-      property="og:title"
-      content="Carlos Mario Gonzalez - Software Developer"
-    />
-    <meta
-      property="og:description"
-      content="I'm Carlos Mario, web and mobile developer. Check out my projects!"
-    />
-    <meta
-      property="og:image"
-      content="https://res.cloudinary.com/difikt7so/image/upload/v1746037219/me/biuicjx5yryukteeel8h.png"
-    />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={url} />
-    <meta
-      property="twitter:title"
-      content="Carlos Mario Gonzalez - Software Developer"
-    />
-    <meta
-      property="twitter:description"
-      content="I'm Carlos Mario, web and mobile developer. Check out my projects!"
-    />
-    <meta
-      property="twitter:image"
-      content="https://res.cloudinary.com/difikt7so/image/upload/v1746037219/me/biuicjx5yryukteeel8h.png"
-    />
+    <meta property="twitter:url" content={pageUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImage} />
     <Analytics />
   </head>
   <body>
@@ -68,6 +79,47 @@ const { image, summary, url } = basics;
 </html>
 
 <style is:global>
+  :root {
+    color-scheme: light;
+    --color-bg: #fff;
+    --color-heading: #111;
+    --color-subheading: #222;
+    --color-label: #444;
+    --color-muted: #555;
+    --color-text: #666;
+    --color-icon: #777;
+    --color-border: #eee;
+    --color-hover-bg: #eee;
+    --color-hover-border: #ddd;
+    --color-contrib-0: #ebedf0;
+    --color-contrib-1: #9be9a8;
+    --color-contrib-2: #40c463;
+    --color-contrib-3: #30a14e;
+    --color-contrib-4: #216e39;
+  }
+
+  /* Dark only on screen: printing always uses the light theme. */
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --color-bg: #0f0f10;
+      --color-heading: #ededed;
+      --color-subheading: #d4d4d4;
+      --color-label: #c4c4c4;
+      --color-muted: #9a9a9a;
+      --color-text: #a8a8a8;
+      --color-icon: #a0a0a0;
+      --color-border: #262626;
+      --color-hover-bg: #1f1f1f;
+      --color-hover-border: #333;
+      --color-contrib-0: #161b22;
+      --color-contrib-1: #0e4429;
+      --color-contrib-2: #006d32;
+      --color-contrib-3: #26a641;
+      --color-contrib-4: #39d353;
+    }
+  }
+
   html {
     font-family:
       Menlo,
@@ -76,7 +128,8 @@ const { image, summary, url } = basics;
       "Courier New",
       Courier,
       monospace;
-    background: #fff;
+    background: var(--color-bg);
+    color: var(--color-heading);
     letter-spacing: -0.025rem;
   }
 
@@ -122,7 +175,7 @@ const { image, summary, url } = basics;
   }
 
   p {
-    color: #666;
+    color: var(--color-text);
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
